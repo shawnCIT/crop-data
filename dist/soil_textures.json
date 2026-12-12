@@ -1,0 +1,128 @@
+{
+ "version": "1.0.0",
+ "date": "2026-12-12",
+ "change": "First version: the twelve texture classes of the Checkbook Lookups tab (saturation, field capacity, permanent wilting point; available water calculated).",
+ "source": "https://github.com/shawnCIT/crop-data",
+ "textures": [
+  {
+   "id": "SAND",
+   "texture": "Sand",
+   "sat": 36.0,
+   "fc": 13.0,
+   "pwp": 6.0,
+   "source": "Checkbook Lookups (no published source cited there)",
+   "notes": null,
+   "aw_in_ft": 0.84
+  },
+  {
+   "id": "LOAMY_SAND",
+   "texture": "Loamy sand",
+   "sat": 38.0,
+   "fc": 16.0,
+   "pwp": 8.0,
+   "source": "Checkbook Lookups (no published source cited there)",
+   "notes": null,
+   "aw_in_ft": 0.96
+  },
+  {
+   "id": "SANDY_LOAM",
+   "texture": "Sandy loam",
+   "sat": 41.0,
+   "fc": 22.0,
+   "pwp": 10.0,
+   "source": "Checkbook Lookups (no published source cited there)",
+   "notes": null,
+   "aw_in_ft": 1.44
+  },
+  {
+   "id": "LOAM",
+   "texture": "Loam",
+   "sat": 46.0,
+   "fc": 31.0,
+   "pwp": 15.0,
+   "source": "Checkbook Lookups (no published source cited there)",
+   "notes": null,
+   "aw_in_ft": 1.92
+  },
+  {
+   "id": "SILT_LOAM",
+   "texture": "Silt loam",
+   "sat": 46.0,
+   "fc": 33.0,
+   "pwp": 13.0,
+   "source": "Checkbook Lookups (no published source cited there)",
+   "notes": null,
+   "aw_in_ft": 2.4
+  },
+  {
+   "id": "SILT",
+   "texture": "Silt",
+   "sat": 43.0,
+   "fc": 33.0,
+   "pwp": 9.0,
+   "source": "Checkbook Lookups (no published source cited there)",
+   "notes": null,
+   "aw_in_ft": 2.88
+  },
+  {
+   "id": "SANDY_CLAY_LOAM",
+   "texture": "Sandy clay loam",
+   "sat": 47.0,
+   "fc": 32.0,
+   "pwp": 20.0,
+   "source": "Checkbook Lookups (no published source cited there)",
+   "notes": null,
+   "aw_in_ft": 1.44
+  },
+  {
+   "id": "CLAY_LOAM",
+   "texture": "Clay loam",
+   "sat": 50.0,
+   "fc": 39.0,
+   "pwp": 23.0,
+   "source": "Checkbook Lookups (no published source cited there)",
+   "notes": null,
+   "aw_in_ft": 1.92
+  },
+  {
+   "id": "SILTY_CLAY_LOAM",
+   "texture": "Silty clay loam",
+   "sat": 52.0,
+   "fc": 44.0,
+   "pwp": 23.0,
+   "source": "Checkbook Lookups (no published source cited there)",
+   "notes": null,
+   "aw_in_ft": 2.52
+  },
+  {
+   "id": "SANDY_CLAY",
+   "texture": "Sandy clay",
+   "sat": 50.0,
+   "fc": 39.0,
+   "pwp": 27.0,
+   "source": "Checkbook Lookups (no published source cited there)",
+   "notes": null,
+   "aw_in_ft": 1.44
+  },
+  {
+   "id": "SILTY_CLAY",
+   "texture": "Silty clay",
+   "sat": 54.0,
+   "fc": 50.0,
+   "pwp": 32.0,
+   "source": "Checkbook Lookups (no published source cited there)",
+   "notes": null,
+   "aw_in_ft": 2.16
+  },
+  {
+   "id": "CLAY",
+   "texture": "Clay",
+   "sat": 55.0,
+   "fc": 54.0,
+   "pwp": 39.0,
+   "source": "Checkbook Lookups (no published source cited there)",
+   "notes": null,
+   "aw_in_ft": 1.8
+  }
+ ]
+}

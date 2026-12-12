@@ -1,0 +1,13 @@
+id,texture,sat,fc,pwp,aw_in_ft,source,notes
+SAND,Sand,36.0,13.0,6.0,0.84,Checkbook Lookups (no published source cited there),
+LOAMY_SAND,Loamy sand,38.0,16.0,8.0,0.96,Checkbook Lookups (no published source cited there),
+SANDY_LOAM,Sandy loam,41.0,22.0,10.0,1.44,Checkbook Lookups (no published source cited there),
+LOAM,Loam,46.0,31.0,15.0,1.92,Checkbook Lookups (no published source cited there),
+SILT_LOAM,Silt loam,46.0,33.0,13.0,2.4,Checkbook Lookups (no published source cited there),
+SILT,Silt,43.0,33.0,9.0,2.88,Checkbook Lookups (no published source cited there),
+SANDY_CLAY_LOAM,Sandy clay loam,47.0,32.0,20.0,1.44,Checkbook Lookups (no published source cited there),
+CLAY_LOAM,Clay loam,50.0,39.0,23.0,1.92,Checkbook Lookups (no published source cited there),
+SILTY_CLAY_LOAM,Silty clay loam,52.0,44.0,23.0,2.52,Checkbook Lookups (no published source cited there),
+SANDY_CLAY,Sandy clay,50.0,39.0,27.0,1.44,Checkbook Lookups (no published source cited there),
+SILTY_CLAY,Silty clay,54.0,50.0,32.0,2.16,Checkbook Lookups (no published source cited there),
+CLAY,Clay,55.0,54.0,39.0,1.8,Checkbook Lookups (no published source cited there),

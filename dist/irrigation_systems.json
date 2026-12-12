@@ -1,0 +1,96 @@
+{
+ "version": "1.0.0",
+ "date": "2026-12-12",
+ "change": "First version: the eight systems and efficiencies of the Checkbook Lookups tab (border / flood and furrow separate), with the map's wetted area and maximum interval.",
+ "source": "https://github.com/shawnCIT/crop-data",
+ "systems": [
+  {
+   "id": "BORDER",
+   "system": "Border / flood",
+   "eff": 0.75,
+   "eff_low": 0.7,
+   "eff_high": 0.85,
+   "wetted_pct": 100,
+   "max_days": 30,
+   "source": "Checkbook Lookups; range UC ANR Pub. 8293, Table 7.7 (border and furrow)",
+   "notes": null
+  },
+  {
+   "id": "FURROW",
+   "system": "Furrow",
+   "eff": 0.75,
+   "eff_low": 0.7,
+   "eff_high": 0.85,
+   "wetted_pct": 100,
+   "max_days": 30,
+   "source": "Checkbook Lookups; range UC ANR Pub. 8293, Table 7.7 (border and furrow)",
+   "notes": null
+  },
+  {
+   "id": "SPR_MOVE",
+   "system": "Sprinkler (wheel line / hand move)",
+   "eff": 0.75,
+   "eff_low": 0.7,
+   "eff_high": 0.8,
+   "wetted_pct": 100,
+   "max_days": 21,
+   "source": "Checkbook Lookups; range UC ANR Pub. 8293, Table 7.7 (periodic-move sprinklers)",
+   "notes": null
+  },
+  {
+   "id": "SPR_SOLID",
+   "system": "Sprinkler (solid set)",
+   "eff": 0.75,
+   "eff_low": null,
+   "eff_high": null,
+   "wetted_pct": 100,
+   "max_days": 21,
+   "source": "Checkbook Lookups",
+   "notes": "No range given for solid set in the Checkbook note."
+  },
+  {
+   "id": "PIVOT",
+   "system": "Center pivot / linear",
+   "eff": 0.85,
+   "eff_low": 0.8,
+   "eff_high": 0.9,
+   "wetted_pct": 100,
+   "max_days": 7,
+   "source": "Checkbook Lookups; range UC ANR Pub. 8293, Table 7.7 (center pivot and linear)",
+   "notes": "Max days: map setting."
+  },
+  {
+   "id": "SDI",
+   "system": "Subsurface drip (SDI)",
+   "eff": 0.9,
+   "eff_low": 0.8,
+   "eff_high": 0.9,
+   "wetted_pct": 40,
+   "max_days": 7,
+   "source": "Checkbook Lookups; range UC ANR Pub. 8293, Table 7.7 (microirrigation)",
+   "notes": "Wetted area: map default."
+  },
+  {
+   "id": "DRIP",
+   "system": "Drip (surface)",
+   "eff": 0.9,
+   "eff_low": 0.8,
+   "eff_high": 0.9,
+   "wetted_pct": 33,
+   "max_days": 7,
+   "source": "Checkbook Lookups; range UC ANR Pub. 8293, Table 7.7 (microirrigation)",
+   "notes": "Wetted area 33% = one drip line per row (map default); about 50% with two lines. Change it per field."
+  },
+  {
+   "id": "MICRO",
+   "system": "Microsprinkler",
+   "eff": 0.85,
+   "eff_low": 0.8,
+   "eff_high": 0.9,
+   "wetted_pct": 60,
+   "max_days": 7,
+   "source": "Checkbook Lookups; range UC ANR Pub. 8293, Table 7.7 (microirrigation)",
+   "notes": "Wetted area: map default."
+  }
+ ]
+}
