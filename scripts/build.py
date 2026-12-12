@@ -14,13 +14,13 @@ GROUPS = ["Tree and vine", "Single-harvest annual", "Perennial, single Kc", "Mul
 HEAD = {"crop id": "id", "crop": "crop", "group": "group", "show on map": "show", "dwr codes": "codes", "map note": "map_note",
         "planting / leafout": "start", "end of initial stage": "end_ini", "start of mid-season": "mid",
         "start of late season": "late", "end of season": "end", "kc initial": "kc_ini", "kc mid": "kc_mid",
-        "kc end": "kc_end", "initial root depth": "root_ini_in", "max root depth": "root_max_in",
+        "kc end": "kc_end", "kc dormant": "kc_dormant", "age factors": "age_factors", "root depth by leaf": "root_by_leaf_in", "initial root depth": "root_ini_in", "max root depth": "root_max_in",
         "p (fao-56)": "p", "mad": "mad",
         "days with no irrigation before harvest": "dry_days", "days at low kc after cutting": "cut_low_days",
         "days from cutting to full cover": "cut_full_days", "days kc falls before cutting": "cut_fall_days",
         "days to dry after irrigation": "cut_dry_days", "hay on field after cutting": "hay_days", "fao-56 ref": "fao_ref", "source": "source", "notes": "notes"}
 VALUE_KEYS = ["id", "crop", "group", "show", "codes", "map_note", "start", "end_ini", "mid", "late", "end", "kc_ini", "kc_mid",
-              "kc_end", "root_ini_in", "root_max_in", "p", "mad", "dry_days", "cut_low_days", "cut_full_days",
+              "kc_end", "kc_dormant", "root_ini_in", "root_max_in", "p", "mad", "age_factors", "root_by_leaf_in", "dry_days", "cut_low_days", "cut_full_days",
               "cut_fall_days", "cut_dry_days", "hay_days", "fao_ref", "source", "notes"]
 
 def mmdd(v):
@@ -43,6 +43,20 @@ def num(v, name, lo, hi, required=True):
     except (TypeError, ValueError): raise ValueError(f"{name} '{v}' is not a number")
     if not lo <= x <= hi: raise ValueError(f"{name} {x} is outside {lo}–{hi}")
     return round(x, 3)
+
+def num_list(v, name, lo, hi):
+    """'0.30, 0.50, 0.85, 1.0' -> [0.3, 0.5, 0.85, 1.0]; blank -> None"""
+    if v in (None, ""): return None
+    if isinstance(v, (int, float)): v = str(v)
+    out = []
+    for part in re.split(r"[,;\s]+", str(v).strip()):
+        if not part: continue
+        try: x = float(part)
+        except ValueError: raise ValueError(f"{name}: '{part}' is not a number (separate values with commas)")
+        if not lo <= x <= hi: raise ValueError(f"{name}: {x} is outside {lo}–{hi}")
+        out.append(round(x, 3))
+    if len(out) > 20: raise ValueError(f"{name}: at most 20 values")
+    return out or None
 
 def key_of(h):
     h = str(h or "").strip().lower()
@@ -118,6 +132,8 @@ def main():
             c["kc_ini"] = num(v.get("kc_ini"), "Kc initial", 0, 1.6)
             c["kc_mid"] = num(v.get("kc_mid"), "Kc mid", 0, 1.6)
             c["kc_end"] = num(v.get("kc_end"), "Kc end", 0, 1.6)
+            c["kc_dormant"] = num(v.get("kc_dormant"), "Kc dormant season", 0, 1.6, required=False)
+            if c["kc_dormant"] is not None and annual: raise ValueError("Kc dormant season is only for trees, vines and perennials")
             c["root_max_in"] = num(v.get("root_max_in"), "Max root depth", 1, 240)
             c["root_ini_in"] = num(v.get("root_ini_in"), "Initial root depth", 0, 240, required=annual)
             if c["root_ini_in"] is None: c["root_ini_in"] = c["root_max_in"]
@@ -129,6 +145,13 @@ def main():
                            ("cut_dry_days", "Days to dry before cutting"), ("hay_days", "Hay on field after cutting")):
                 x = num(v.get(k), lab, 0, 120, required=False)
                 c[k] = int(x) if x is not None and x == int(x) else x
+            c["age_factors"] = num_list(v.get("age_factors"), "Age factors by leaf", 0.01, 1.0)
+            if c["age_factors"]:
+                if g != "Tree and vine": raise ValueError("Age factors by leaf are only for trees and vines")
+                if any(b < a for a, b in zip(c["age_factors"], c["age_factors"][1:])): raise ValueError("Age factors by leaf should not decrease from one leaf year to the next")
+                if c["age_factors"][-1] != 1.0: raise ValueError("Age factors by leaf should end with 1.0 (the first mature leaf year)")
+            c["root_by_leaf_in"] = num_list(v.get("root_by_leaf_in"), "Root depth by leaf", 1, 240)
+            if c["root_by_leaf_in"] and g != "Tree and vine": raise ValueError("Root depth by leaf is only for trees and vines")
             if g == "Multi-cut perennial" and None in (c["cut_low_days"], c["cut_full_days"], c["cut_fall_days"]):
                 raise ValueError("a multi-cut perennial needs days at low Kc, days to full cover and days Kc falls")
             codes = []
@@ -180,7 +203,8 @@ def main():
     with open(os.path.join(OUT, "crops_california.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f); w.writerow(VALUE_KEYS)
         for c in crops:
-            row = dict(c, codes=", ".join(x["code"] + (f" after {x['after']}" if x.get("after") else "") for x in c["codes"]),
+            row = dict(c, age_factors=", ".join(f"{x:g}" for x in c["age_factors"] or []) or None,
+                       root_by_leaf_in=", ".join(f"{x:g}" for x in c["root_by_leaf_in"] or []) or None, codes=", ".join(x["code"] + (f" after {x['after']}" if x.get("after") else "") for x in c["codes"]),
                        show="Yes" if c["show"] else "No")
             w.writerow(["" if row.get(k) is None else row[k] for k in VALUE_KEYS])
     write_comparison(crops, ref, ver)
