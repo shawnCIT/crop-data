@@ -2,7 +2,7 @@ name: Check and publish crop table
 
 on:
   push:
-    paths: ["crops_california.xlsx", "reference_fao56_2025.xlsx", "scripts/**"]
+    paths: ["crops_california.xlsx", "irrigation_systems.xlsx", "soil_textures.xlsx", "reference_fao56_2025.xlsx", "scripts/**"]
   workflow_dispatch:
 
 permissions:
@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install openpyxl
-      - name: Check crops_california.xlsx and build dist/
+      - name: Check the workbooks and build dist/
         run: python scripts/build.py
       - name: Save published files
         run: |
