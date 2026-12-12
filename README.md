@@ -1,18 +1,23 @@
 # Crop data (California)
 
-The main source of crop coefficient data used by the
+The main source of crop coefficient, irrigation system and soil texture data used by the
 [MAGSA ET map](https://magsa-et-map.vercel.app), the irrigation Checkbook workbooks and related tools.
 
 | File | What it is | Edit? |
 |---|---|---|
 | `crops_california.xlsx` | **Working table.** Crops, stage dates, Kc, root depth, p / MAD, DWR crop-map codes, sources. One row per crop with a permanent Crop ID. | **Yes — the only place to edit crop data** |
+| `irrigation_systems.xlsx` | Irrigation systems: application efficiency (with the UC ANR Pub. 8293 range), typical wetted area and longest interval. Border / flood and furrow are separate. | **Yes** |
+| `soil_textures.xlsx` | Soil texture classes: saturation, field capacity, permanent wilting point (vol %); available water (in/ft) is calculated. Used by the Checkbooks; the map uses SSURGO soils. | **Yes** |
 | `reference_fao56_2025.xlsx` | FAO-56 Revision 1 (2025) Tables 6.1–6.4 (Kc), 6.10–6.12 (temperatures and growing degree days) and 8.1–8.4 (p), in FAO's own form with printed and PDF page numbers. **Reference only**: nothing reads it except the comparison report. | Only to fix a transcription error |
 | `dist/crops_california.json` / `.csv` | Published copy of the working table, written by the GitHub job. | No (generated) |
+| `dist/irrigation_systems.json` / `.csv`, `dist/soil_textures.json` / `.csv` | Published copies of the irrigation and soil tables. | No (generated) |
 | `dist/fao_comparison.md` | Our Kc beside the linked FAO-56 row, with differences flagged. | No (generated) |
 
-## Updating the crop table
+## Updating a table
 
-1. Download `crops_california.xlsx`, edit the **Crops** sheet, and add a line to the **Version** sheet
+The same steps work for all three workbooks; each has its own **Version** sheet.
+
+1. Download the workbook (e.g. `crops_california.xlsx`), edit its data sheet, and add a line to the **Version** sheet
    (higher version number, date, one-line description).
 2. Upload it here: **Add file → Upload files**, keep the file name, **Commit changes**.
 3. The *Check and publish crop table* job (Actions tab) checks every row. If it passes, `dist/` is updated
