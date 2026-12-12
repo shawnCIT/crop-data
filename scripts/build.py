@@ -1,0 +1,202 @@
+"""Check crops_california.xlsx and publish dist/crops_california.json, .csv and fao_comparison.md.
+
+    python scripts/build.py            (run from the repository folder)
+
+If any check fails nothing is written and the script exits 1 with the rows to fix,
+so the published table stays as it was.
+"""
+import csv, datetime as dt, json, os, re, sys
+from collections import Counter
+import openpyxl
+
+XLSX, REF, OUT = "crops_california.xlsx", "reference_fao56_2025.xlsx", "dist"
+GROUPS = ["Tree and vine", "Single-harvest annual", "Perennial, single Kc", "Multi-cut perennial"]
+HEAD = {"crop id": "id", "crop": "crop", "group": "group", "show on map": "show", "dwr codes": "codes", "map note": "map_note",
+        "planting / leafout": "start", "end of initial stage": "end_ini", "start of mid-season": "mid",
+        "start of late season": "late", "end of season": "end", "kc initial": "kc_ini", "kc mid": "kc_mid",
+        "kc end": "kc_end", "initial root depth": "root_ini_in", "max root depth": "root_max_in",
+        "p (fao-56)": "p", "mad": "mad", "fao-56 ref": "fao_ref", "source": "source", "notes": "notes"}
+VALUE_KEYS = ["id", "crop", "group", "show", "codes", "map_note", "start", "end_ini", "mid", "late", "end", "kc_ini", "kc_mid",
+              "kc_end", "root_ini_in", "root_max_in", "p", "mad", "fao_ref", "source", "notes"]
+
+def mmdd(v):
+    if v in (None, ""): return None
+    if isinstance(v, (dt.date, dt.datetime)): return f"{v.month:02d}-{v.day:02d}"
+    m = re.fullmatch(r"\s*(\d{1,2})\s*[-/.]\s*(\d{1,2})\s*", str(v))
+    if not m: raise ValueError(f"'{v}' is not a month-day date like 04-15")
+    mo, d = int(m.group(1)), int(m.group(2))
+    try: dt.date(2001, mo, d)
+    except ValueError: raise ValueError(f"'{v}' is not a real month-day date")
+    return f"{mo:02d}-{d:02d}"
+
+def doy(s): return dt.date(2001, int(s[:2]), int(s[3:])).timetuple().tm_yday
+
+def num(v, name, lo, hi, required=True):
+    if v in (None, ""):
+        if required: raise ValueError(f"{name} is missing")
+        return None
+    try: x = float(v)
+    except (TypeError, ValueError): raise ValueError(f"{name} '{v}' is not a number")
+    if not lo <= x <= hi: raise ValueError(f"{name} {x} is outside {lo}–{hi}")
+    return round(x, 3)
+
+def key_of(h):
+    h = str(h or "").strip().lower()
+    # longest matching prefix wins ("crop id" before "crop")
+    best = max((k for k in HEAD if h.startswith(k)), key=len, default=None)
+    return HEAD[best] if best else None
+
+def read_reference():
+    ref = {}
+    if not os.path.exists(REF): return ref
+    wb = openpyxl.load_workbook(REF, read_only=True, data_only=True)
+    for ws in wb.worksheets:
+        rows = ws.iter_rows(values_only=True)
+        hdr = next(rows, None)
+        if not hdr or hdr[0] != "Ref ID": continue
+        for r in rows:
+            if r[0]: ref[r[0]] = dict(zip(hdr, r))
+    return ref
+
+def read_version(wb, errors):
+    if "Version" not in wb.sheetnames:
+        errors.append("the Version sheet is missing"); return None
+    last = None
+    for n, r in enumerate(wb["Version"].iter_rows(min_row=2, values_only=True), 2):
+        if not r or r[0] in (None, "") or not re.fullmatch(r"\d+\.\d+\.\d+", str(r[0]).strip()): continue
+        v = tuple(int(x) for x in str(r[0]).strip().split("."))
+        d = r[1]
+        if isinstance(d, dt.datetime): d = d.date()
+        if not isinstance(d, dt.date):
+            try: d = dt.date.fromisoformat(str(d).strip())
+            except ValueError: errors.append(f"Version row {n}: date '{r[1]}' should look like 2027-03-15"); continue
+        if last and v <= last["v"]: errors.append(f"Version row {n}: {r[0]} is not higher than {'.'.join(map(str, last['v']))}")
+        last = {"v": v, "version": str(r[0]).strip(), "date": d.isoformat(), "change": str(r[3] or "").strip()}
+    if not last: errors.append("the Version sheet has no version line (e.g. 1.0.0 | 2026-12-12 | ... )")
+    return last
+
+def main():
+    wb = openpyxl.load_workbook(XLSX, data_only=True)
+    errors = []
+    ver = read_version(wb, errors)
+    rows = list(wb["Crops"].iter_rows(values_only=True))
+    keys = [key_of(h) for h in rows[0]]
+    missing = {"id", "crop", "group", "show", "codes", "start", "mid", "end", "kc_ini", "kc_mid", "kc_end", "root_max_in"} - set(keys)
+    if missing: sys.exit(f"{XLSX}: the Crops sheet is missing columns: {', '.join(sorted(missing))}")
+    ref = read_reference()
+    crops, claims = [], []
+    for n, r in enumerate(rows[1:], 2):
+        v = {k: x for k, x in zip(keys, r) if k}
+        if not any(x not in (None, "") for x in v.values()): continue
+        name = str(v.get("crop") or "").strip()
+        try:
+            cid = str(v.get("id") or "").strip()
+            if not re.fullmatch(r"[A-Z][A-Z0-9_]{1,23}", cid): raise ValueError(f"Crop ID '{cid}' should be 2–24 capitals, digits or _ (e.g. TOM_PROC)")
+            if not name: raise ValueError("Crop name is missing")
+            g = str(v.get("group") or "").strip()
+            if g not in GROUPS: raise ValueError(f"Group '{g}' must be one of: {', '.join(GROUPS)}")
+            show = str(v.get("show") or "Yes").strip().lower()
+            if show not in ("yes", "no"): raise ValueError("Show on map must be Yes or No")
+            c = {"id": cid, "crop": name, "group": g, "show": show == "yes"}
+            for k in ("start", "end_ini", "mid", "late", "end"):
+                try: c[k] = mmdd(v.get(k))
+                except ValueError as e: raise ValueError(f"{k.replace('_', ' ')}: {e}")
+            for k in ("start", "mid", "end"):
+                if not c[k]: raise ValueError(f"{k} date is missing")
+            annual = g == "Single-harvest annual"
+            if annual and not c["end_ini"]: raise ValueError("End of initial stage is needed for an annual crop")
+            if not annual: c["end_ini"] = None
+            seq = [c[k] for k in ("start", "end_ini", "mid", "late", "end") if c[k]]
+            prev, span = doy(seq[0]), 0
+            for s in seq[1:]:
+                d = doy(s); span += (d - prev) % 365; prev = d
+            if span <= 0 or span > 365: raise ValueError(f"stage dates {' → '.join(seq)} do not run forward within one year")
+            c["kc_ini"] = num(v.get("kc_ini"), "Kc initial", 0, 1.6)
+            c["kc_mid"] = num(v.get("kc_mid"), "Kc mid", 0, 1.6)
+            c["kc_end"] = num(v.get("kc_end"), "Kc end", 0, 1.6)
+            c["root_max_in"] = num(v.get("root_max_in"), "Max root depth", 1, 240)
+            c["root_ini_in"] = num(v.get("root_ini_in"), "Initial root depth", 0, 240, required=annual)
+            if c["root_ini_in"] is None: c["root_ini_in"] = c["root_max_in"]
+            c["p"] = num(v.get("p"), "p", 0.05, 0.95, required=False)
+            c["mad"] = num(v.get("mad"), "MAD", 0.05, 0.95, required=False)
+            if c["p"] is None and c["mad"] is None: raise ValueError("give MAD (or p)")
+            codes = []
+            for part in str(v.get("codes") or "").split(","):
+                part = part.strip().upper()
+                if not part: continue
+                m = re.fullmatch(r"([A-Z]{1,2}\d{0,2})(?:\s+AFTER\s+([A-Z]{1,2}\d{0,2}))?", part)
+                if not m: raise ValueError(f"DWR code '{part}' should look like D12, or F16 after G")
+                codes.append({"code": m.group(1), "after": m.group(2)} if m.group(2) else {"code": m.group(1)})
+                claims.append((part, name))
+            c["codes"] = codes
+            fr = str(v.get("fao_ref") or "").strip() or None
+            if fr and ref and fr not in ref: raise ValueError(f"FAO-56 ref '{fr}' is not a Ref ID in {REF}")
+            c["fao_ref"] = fr
+            for k in ("map_note", "source", "notes"): c[k] = str(v.get(k) or "").strip() or None
+            crops.append(c)
+        except ValueError as e:
+            errors.append(f"Crops row {n} ({name or 'no name'}): {e}")
+    for what, key in (("crop names", "crop"), ("Crop IDs", "id")):
+        dup = [k for k, n in Counter(c[key] for c in crops).items() if n > 1]
+        if dup: errors.append(f"{what} used twice: " + ", ".join(dup))
+    seen = {}
+    for code, name in claims:
+        if code in seen and seen[code] != name: errors.append(f"DWR code {code} is claimed by both '{seen[code]}' and '{name}'")
+        seen.setdefault(code, name)
+    # version must change when the values change
+    old_path = os.path.join(OUT, "crops_california.json")
+    if ver and os.path.exists(old_path):
+        old = json.load(open(old_path))
+        if old.get("crops") != crops and old.get("version") == ver["version"]:
+            errors.append(f"crop values changed but the version is still {ver['version']}: add a line to the Version sheet")
+        old_ids = {c["id"]: c["crop"] for c in old.get("crops", [])}
+        gone = sorted(set(old_ids) - {c["id"] for c in crops})
+        if gone: print("Note: Crop IDs removed since the last version:", ", ".join(gone), "(Checkbooks using them will no longer find them)")
+    if errors:
+        print(f"{XLSX} was NOT published. Fix these and upload it again:")
+        for e in errors: print("  -", e)
+        sys.exit(1)
+
+    os.makedirs(OUT, exist_ok=True)
+    doc = {"version": ver["version"], "date": ver["date"], "change": ver["change"],
+           "source": "https://github.com/shawnCIT/crop-data", "crops": crops}
+    json.dump(doc, open(old_path, "w"), indent=1, ensure_ascii=False)
+    with open(os.path.join(OUT, "crops_california.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f); w.writerow(VALUE_KEYS)
+        for c in crops:
+            row = dict(c, codes=", ".join(x["code"] + (f" after {x['after']}" if x.get("after") else "") for x in c["codes"]),
+                       show="Yes" if c["show"] else "No")
+            w.writerow(["" if row.get(k) is None else row[k] for k in VALUE_KEYS])
+    write_comparison(crops, ref, ver)
+    print(f"{XLSX} OK: version {ver['version']} ({ver['date']}), {len(crops)} crops "
+          f"({sum(c['show'] for c in crops)} shown on the map), {len(seen)} DWR codes")
+
+def fnum(x):
+    try: return float(str(x).replace(" ", ""))
+    except (TypeError, ValueError): return None
+
+def write_comparison(crops, ref, ver):
+    L = [f"# California crop table vs FAO-56 (2025)", "",
+         f"Version {ver['version']} ({ver['date']}). Generated by scripts/build.py — do not edit.", "",
+         "FAO Kc values are for the standard sub-humid climate (RHmin ≈ 45 %, u2 ≈ 2 m/s) and are not climate-adjusted here.",
+         "Δ = California − FAO. Rows where any |Δ Kc| ≥ 0.15 are marked ⚠.", "",
+         "| Crop ID | Crop | FAO ref | FAO crop / condition | Kc ini CA / FAO | Kc mid CA / FAO | Kc end CA / FAO | |",
+         "|---|---|---|---|---|---|---|---|"]
+    def cell(a, b):
+        if b is None: return f"{a:.2f} / –"
+        return f"{a:.2f} / {b:.2f} ({a - b:+.2f})"
+    none = []
+    for c in crops:
+        r = ref.get(c["fao_ref"]) if c["fao_ref"] else None
+        if not r: none.append(c["crop"]); continue
+        f = [fnum(r.get("Kc ini")), fnum(r.get("Kc mid")), fnum(r.get("Kc end"))]
+        ca = [c["kc_ini"], c["kc_mid"], c["kc_end"]]
+        flag = "⚠" if any(b is not None and abs(a - b) >= 0.15 for a, b in zip(ca, f)) else ""
+        cond = (r.get("Crop") or "") + (f" — {r['Variant / condition']}" if r.get("Variant / condition") else "")
+        L.append(f"| {c['id']} | {c['crop']} | {c['fao_ref']} (p. {r.get('Page')}) | {cond.replace('|', '/')} | "
+                 + " | ".join(cell(a, b) for a, b in zip(ca, f)) + f" | {flag} |")
+    if none: L += ["", "No FAO-56 row linked: " + ", ".join(none)]
+    open(os.path.join(OUT, "fao_comparison.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
+
+if __name__ == "__main__":
+    main()
