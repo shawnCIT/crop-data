@@ -21,6 +21,12 @@
    "root_ini_in": 60.0,
    "p": 0.45,
    "mad": 0.5,
+   "dry_days": null,
+   "cut_low_days": null,
+   "cut_full_days": null,
+   "cut_fall_days": null,
+   "cut_dry_days": null,
+   "hay_days": null,
    "codes": [
     {
      "code": "D12"
@@ -48,6 +54,12 @@
    "root_ini_in": 48.0,
    "p": 0.5,
    "mad": 0.5,
+   "dry_days": null,
+   "cut_low_days": null,
+   "cut_full_days": null,
+   "cut_fall_days": null,
+   "cut_dry_days": null,
+   "hay_days": null,
    "codes": [
     {
      "code": "D2"
@@ -75,6 +87,12 @@
    "root_ini_in": 48.0,
    "p": 0.5,
    "mad": 0.5,
+   "dry_days": null,
+   "cut_low_days": null,
+   "cut_full_days": null,
+   "cut_fall_days": null,
+   "cut_dry_days": null,
+   "hay_days": null,
    "codes": [
     {
      "code": "D3"
@@ -102,6 +120,12 @@
    "root_ini_in": 42.0,
    "p": 0.45,
    "mad": 0.5,
+   "dry_days": null,
+   "cut_low_days": null,
+   "cut_full_days": null,
+   "cut_fall_days": null,
+   "cut_dry_days": null,
+   "hay_days": null,
    "codes": [
     {
      "code": "C"
@@ -138,6 +162,12 @@
    "root_ini_in": 42.0,
    "p": 0.4,
    "mad": 0.5,
+   "dry_days": null,
+   "cut_low_days": null,
+   "cut_full_days": null,
+   "cut_fall_days": null,
+   "cut_dry_days": null,
+   "hay_days": null,
    "codes": [
     {
      "code": "V3"
@@ -168,6 +198,12 @@
    "root_ini_in": 42.0,
    "p": 0.4,
    "mad": 0.5,
+   "dry_days": null,
+   "cut_low_days": null,
+   "cut_full_days": null,
+   "cut_fall_days": null,
+   "cut_dry_days": null,
+   "hay_days": null,
    "codes": [
     {
      "code": "V1"
@@ -195,6 +231,12 @@
    "root_ini_in": 48.0,
    "p": 0.5,
    "mad": 0.5,
+   "dry_days": null,
+   "cut_low_days": null,
+   "cut_full_days": null,
+   "cut_fall_days": null,
+   "cut_dry_days": null,
+   "hay_days": null,
    "codes": [
     {
      "code": "V2"
@@ -222,6 +264,12 @@
    "root_ini_in": 48.0,
    "p": 0.5,
    "mad": 0.5,
+   "dry_days": null,
+   "cut_low_days": null,
+   "cut_full_days": null,
+   "cut_fall_days": null,
+   "cut_dry_days": null,
+   "hay_days": null,
    "codes": [],
    "fao_ref": "6.3-073",
    "map_note": null,
@@ -245,6 +293,12 @@
    "root_ini_in": 48.0,
    "p": 0.65,
    "mad": 0.5,
+   "dry_days": null,
+   "cut_low_days": null,
+   "cut_full_days": null,
+   "cut_fall_days": null,
+   "cut_dry_days": null,
+   "hay_days": null,
    "codes": [
     {
      "code": "C6"
@@ -272,6 +326,12 @@
    "root_ini_in": 48.0,
    "p": 0.5,
    "mad": 0.5,
+   "dry_days": null,
+   "cut_low_days": null,
+   "cut_full_days": null,
+   "cut_fall_days": null,
+   "cut_dry_days": null,
+   "hay_days": null,
    "codes": [
     {
      "code": "D5"
@@ -299,6 +359,12 @@
    "root_ini_in": 60.0,
    "p": 0.4,
    "mad": 0.5,
+   "dry_days": null,
+   "cut_low_days": null,
+   "cut_full_days": null,
+   "cut_fall_days": null,
+   "cut_dry_days": null,
+   "hay_days": null,
    "codes": [
     {
      "code": "D14"
@@ -326,6 +392,12 @@
    "root_ini_in": 48.0,
    "p": 0.5,
    "mad": 0.5,
+   "dry_days": null,
+   "cut_low_days": null,
+   "cut_full_days": null,
+   "cut_fall_days": null,
+   "cut_dry_days": null,
+   "hay_days": null,
    "codes": [
     {
      "code": "D7"
@@ -356,6 +428,12 @@
    "root_ini_in": 48.0,
    "p": 0.45,
    "mad": 0.5,
+   "dry_days": null,
+   "cut_low_days": null,
+   "cut_full_days": null,
+   "cut_fall_days": null,
+   "cut_dry_days": null,
+   "hay_days": null,
    "codes": [
     {
      "code": "D15"
@@ -383,6 +461,12 @@
    "root_ini_in": 48.0,
    "p": 0.5,
    "mad": 0.5,
+   "dry_days": null,
+   "cut_low_days": null,
+   "cut_full_days": null,
+   "cut_fall_days": null,
+   "cut_dry_days": null,
+   "hay_days": null,
    "codes": [
     {
      "code": "D8"
@@ -410,6 +494,12 @@
    "root_ini_in": 72.0,
    "p": 0.5,
    "mad": 0.5,
+   "dry_days": null,
+   "cut_low_days": null,
+   "cut_full_days": null,
+   "cut_fall_days": null,
+   "cut_dry_days": null,
+   "hay_days": null,
    "codes": [
     {
      "code": "D13"
@@ -437,6 +527,12 @@
    "root_ini_in": 6.0,
    "p": 0.5,
    "mad": 0.5,
+   "dry_days": 25,
+   "cut_low_days": null,
+   "cut_full_days": null,
+   "cut_fall_days": null,
+   "cut_dry_days": null,
+   "hay_days": null,
    "codes": [
     {
      "code": "F10"
@@ -464,6 +560,12 @@
    "root_ini_in": 6.0,
    "p": 0.4,
    "mad": 0.4,
+   "dry_days": 7,
+   "cut_low_days": null,
+   "cut_full_days": null,
+   "cut_fall_days": null,
+   "cut_dry_days": null,
+   "hay_days": null,
    "codes": [
     {
      "code": "T22"
@@ -491,6 +593,12 @@
    "root_ini_in": 6.0,
    "p": 0.4,
    "mad": 0.4,
+   "dry_days": 7,
+   "cut_low_days": null,
+   "cut_full_days": null,
+   "cut_fall_days": null,
+   "cut_dry_days": null,
+   "hay_days": null,
    "codes": [
     {
      "code": "T9"
@@ -518,6 +626,12 @@
    "root_ini_in": 6.0,
    "p": 0.3,
    "mad": 0.3,
+   "dry_days": 10,
+   "cut_low_days": null,
+   "cut_full_days": null,
+   "cut_fall_days": null,
+   "cut_dry_days": null,
+   "hay_days": null,
    "codes": [
     {
      "code": "T6"
@@ -545,6 +659,12 @@
    "root_ini_in": 6.0,
    "p": 0.5,
    "mad": 0.5,
+   "dry_days": 30,
+   "cut_low_days": null,
+   "cut_full_days": null,
+   "cut_fall_days": null,
+   "cut_dry_days": null,
+   "hay_days": null,
    "codes": [
     {
      "code": "F6"
@@ -572,6 +692,12 @@
    "root_ini_in": 6.0,
    "p": 0.5,
    "mad": 0.5,
+   "dry_days": 10,
+   "cut_low_days": null,
+   "cut_full_days": null,
+   "cut_fall_days": null,
+   "cut_dry_days": null,
+   "hay_days": null,
    "codes": [
     {
      "code": "F16",
@@ -600,6 +726,12 @@
    "root_ini_in": 6.0,
    "p": 0.5,
    "mad": 0.5,
+   "dry_days": 10,
+   "cut_low_days": null,
+   "cut_full_days": null,
+   "cut_fall_days": null,
+   "cut_dry_days": null,
+   "hay_days": null,
    "codes": [
     {
      "code": "F16"
@@ -627,6 +759,12 @@
    "root_ini_in": 6.0,
    "p": 0.6,
    "mad": 0.6,
+   "dry_days": 45,
+   "cut_low_days": null,
+   "cut_full_days": null,
+   "cut_fall_days": null,
+   "cut_dry_days": null,
+   "hay_days": null,
    "codes": [
     {
      "code": "F1"
@@ -654,6 +792,12 @@
    "root_ini_in": 6.0,
    "p": 0.3,
    "mad": 0.3,
+   "dry_days": 30,
+   "cut_low_days": null,
+   "cut_full_days": null,
+   "cut_fall_days": null,
+   "cut_dry_days": null,
+   "hay_days": null,
    "codes": [],
    "fao_ref": "6.1-007",
    "map_note": null,
@@ -677,6 +821,12 @@
    "root_ini_in": 6.0,
    "p": 0.3,
    "mad": 0.3,
+   "dry_days": 7,
+   "cut_low_days": null,
+   "cut_full_days": null,
+   "cut_fall_days": null,
+   "cut_dry_days": null,
+   "hay_days": null,
    "codes": [
     {
      "code": "T8"
@@ -707,6 +857,12 @@
    "root_ini_in": 6.0,
    "p": 0.3,
    "mad": 0.3,
+   "dry_days": 21,
+   "cut_low_days": null,
+   "cut_full_days": null,
+   "cut_fall_days": null,
+   "cut_dry_days": null,
+   "hay_days": null,
    "codes": [
     {
      "code": "T10"
@@ -734,6 +890,12 @@
    "root_ini_in": 6.0,
    "p": 0.4,
    "mad": 0.4,
+   "dry_days": 7,
+   "cut_low_days": null,
+   "cut_full_days": null,
+   "cut_fall_days": null,
+   "cut_dry_days": null,
+   "hay_days": null,
    "codes": [
     {
      "code": "T21"
@@ -761,6 +923,12 @@
    "root_ini_in": 6.0,
    "p": 0.4,
    "mad": 0.4,
+   "dry_days": 21,
+   "cut_low_days": null,
+   "cut_full_days": null,
+   "cut_fall_days": null,
+   "cut_dry_days": null,
+   "hay_days": null,
    "codes": [
     {
      "code": "T15"
@@ -788,6 +956,12 @@
    "root_ini_in": 6.0,
    "p": 0.55,
    "mad": 0.55,
+   "dry_days": 10,
+   "cut_low_days": null,
+   "cut_full_days": null,
+   "cut_fall_days": null,
+   "cut_dry_days": null,
+   "hay_days": null,
    "codes": [
     {
      "code": "F7"
@@ -815,6 +989,12 @@
    "root_ini_in": 6.0,
    "p": 0.5,
    "mad": 0.5,
+   "dry_days": 28,
+   "cut_low_days": null,
+   "cut_full_days": null,
+   "cut_fall_days": null,
+   "cut_dry_days": null,
+   "hay_days": null,
    "codes": [
     {
      "code": "G2"
@@ -842,6 +1022,12 @@
    "root_ini_in": 6.0,
    "p": 0.55,
    "mad": 0.55,
+   "dry_days": 10,
+   "cut_low_days": null,
+   "cut_full_days": null,
+   "cut_fall_days": null,
+   "cut_dry_days": null,
+   "hay_days": null,
    "codes": [
     {
      "code": "G1"
@@ -878,6 +1064,12 @@
    "root_ini_in": 60.0,
    "p": 0.55,
    "mad": 0.5,
+   "dry_days": null,
+   "cut_low_days": null,
+   "cut_full_days": null,
+   "cut_fall_days": null,
+   "cut_dry_days": null,
+   "hay_days": null,
    "codes": [
     {
      "code": "P1"
@@ -905,6 +1097,12 @@
    "root_ini_in": 60.0,
    "p": 0.55,
    "mad": 0.5,
+   "dry_days": null,
+   "cut_low_days": 5,
+   "cut_full_days": 15,
+   "cut_fall_days": 5,
+   "cut_dry_days": 7,
+   "hay_days": 6,
    "codes": [],
    "fao_ref": "6.4-013",
    "map_note": null,
@@ -928,6 +1126,12 @@
    "root_ini_in": 24.0,
    "p": 0.55,
    "mad": 0.5,
+   "dry_days": null,
+   "cut_low_days": 5,
+   "cut_full_days": 15,
+   "cut_fall_days": 5,
+   "cut_dry_days": 7,
+   "hay_days": 6,
    "codes": [],
    "fao_ref": "6.4-013",
    "map_note": null,
@@ -951,6 +1155,12 @@
    "root_ini_in": 6.0,
    "p": 0.55,
    "mad": 0.5,
+   "dry_days": null,
+   "cut_low_days": 5,
+   "cut_full_days": 15,
+   "cut_fall_days": 5,
+   "cut_dry_days": 7,
+   "hay_days": 6,
    "codes": [],
    "fao_ref": "6.4-013",
    "map_note": null,
