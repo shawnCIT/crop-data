@@ -1,0 +1,4 @@
+# Keep the FAO publication itself out of this public repository
+*.pdf
+~$*.xlsx
+__pycache__/
