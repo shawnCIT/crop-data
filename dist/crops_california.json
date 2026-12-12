@@ -17,6 +17,7 @@
    "kc_ini": 0.4,
    "kc_mid": 1.1,
    "kc_end": 0.45,
+   "kc_dormant": null,
    "root_max_in": 60.0,
    "root_ini_in": 60.0,
    "p": 0.45,
@@ -27,6 +28,17 @@
    "cut_fall_days": null,
    "cut_dry_days": null,
    "hay_days": null,
+   "age_factors": [
+    0.3,
+    0.5,
+    0.85,
+    1.0
+   ],
+   "root_by_leaf_in": [
+    18.0,
+    36.0,
+    48.0
+   ],
    "codes": [
     {
      "code": "D12"
@@ -50,6 +62,7 @@
    "kc_ini": 0.5,
    "kc_mid": 1.0,
    "kc_end": 0.55,
+   "kc_dormant": null,
    "root_max_in": 48.0,
    "root_ini_in": 48.0,
    "p": 0.5,
@@ -60,6 +73,17 @@
    "cut_fall_days": null,
    "cut_dry_days": null,
    "hay_days": null,
+   "age_factors": [
+    0.3,
+    0.5,
+    0.85,
+    1.0
+   ],
+   "root_by_leaf_in": [
+    18.0,
+    36.0,
+    48.0
+   ],
    "codes": [
     {
      "code": "D2"
@@ -83,6 +107,7 @@
    "kc_ini": 0.5,
    "kc_mid": 0.85,
    "kc_end": 0.7,
+   "kc_dormant": null,
    "root_max_in": 48.0,
    "root_ini_in": 48.0,
    "p": 0.5,
@@ -93,6 +118,17 @@
    "cut_fall_days": null,
    "cut_dry_days": null,
    "hay_days": null,
+   "age_factors": [
+    0.3,
+    0.5,
+    0.85,
+    1.0
+   ],
+   "root_by_leaf_in": [
+    18.0,
+    36.0,
+    48.0
+   ],
    "codes": [
     {
      "code": "D3"
@@ -116,6 +152,7 @@
    "kc_ini": 0.65,
    "kc_mid": 0.65,
    "kc_end": 0.65,
+   "kc_dormant": null,
    "root_max_in": 42.0,
    "root_ini_in": 42.0,
    "p": 0.45,
@@ -126,6 +163,17 @@
    "cut_fall_days": null,
    "cut_dry_days": null,
    "hay_days": null,
+   "age_factors": [
+    0.3,
+    0.5,
+    0.85,
+    1.0
+   ],
+   "root_by_leaf_in": [
+    18.0,
+    36.0,
+    48.0
+   ],
    "codes": [
     {
      "code": "C"
@@ -158,6 +206,7 @@
    "kc_ini": 0.07,
    "kc_mid": 0.86,
    "kc_end": 0.55,
+   "kc_dormant": null,
    "root_max_in": 42.0,
    "root_ini_in": 42.0,
    "p": 0.4,
@@ -168,6 +217,17 @@
    "cut_fall_days": null,
    "cut_dry_days": null,
    "hay_days": null,
+   "age_factors": [
+    0.3,
+    0.5,
+    0.85,
+    1.0
+   ],
+   "root_by_leaf_in": [
+    18.0,
+    36.0,
+    48.0
+   ],
    "codes": [
     {
      "code": "V3"
@@ -194,6 +254,7 @@
    "kc_ini": 0.07,
    "kc_mid": 1.1,
    "kc_end": 0.8,
+   "kc_dormant": null,
    "root_max_in": 42.0,
    "root_ini_in": 42.0,
    "p": 0.4,
@@ -204,6 +265,17 @@
    "cut_fall_days": null,
    "cut_dry_days": null,
    "hay_days": null,
+   "age_factors": [
+    0.3,
+    0.5,
+    0.85,
+    1.0
+   ],
+   "root_by_leaf_in": [
+    18.0,
+    36.0,
+    48.0
+   ],
    "codes": [
     {
      "code": "V1"
@@ -227,6 +299,7 @@
    "kc_ini": 0.3,
    "kc_mid": 0.7,
    "kc_end": 0.45,
+   "kc_dormant": null,
    "root_max_in": 48.0,
    "root_ini_in": 48.0,
    "p": 0.5,
@@ -237,6 +310,17 @@
    "cut_fall_days": null,
    "cut_dry_days": null,
    "hay_days": null,
+   "age_factors": [
+    0.3,
+    0.5,
+    0.85,
+    1.0
+   ],
+   "root_by_leaf_in": [
+    18.0,
+    36.0,
+    48.0
+   ],
    "codes": [
     {
      "code": "V2"
@@ -260,6 +344,7 @@
    "kc_ini": 0.15,
    "kc_mid": 1.1,
    "kc_end": 0.6,
+   "kc_dormant": null,
    "root_max_in": 48.0,
    "root_ini_in": 48.0,
    "p": 0.5,
@@ -270,6 +355,17 @@
    "cut_fall_days": null,
    "cut_dry_days": null,
    "hay_days": null,
+   "age_factors": [
+    0.3,
+    0.5,
+    0.85,
+    1.0
+   ],
+   "root_by_leaf_in": [
+    18.0,
+    36.0,
+    48.0
+   ],
    "codes": [],
    "fao_ref": "6.3-073",
    "map_note": null,
@@ -289,6 +385,7 @@
    "kc_ini": 0.75,
    "kc_mid": 0.75,
    "kc_end": 0.75,
+   "kc_dormant": null,
    "root_max_in": 48.0,
    "root_ini_in": 48.0,
    "p": 0.65,
@@ -299,6 +396,17 @@
    "cut_fall_days": null,
    "cut_dry_days": null,
    "hay_days": null,
+   "age_factors": [
+    0.3,
+    0.5,
+    0.85,
+    1.0
+   ],
+   "root_by_leaf_in": [
+    18.0,
+    36.0,
+    48.0
+   ],
    "codes": [
     {
      "code": "C6"
@@ -322,6 +430,7 @@
    "kc_ini": 0.15,
    "kc_mid": 1.1,
    "kc_end": 0.6,
+   "kc_dormant": null,
    "root_max_in": 48.0,
    "root_ini_in": 48.0,
    "p": 0.5,
@@ -332,6 +441,17 @@
    "cut_fall_days": null,
    "cut_dry_days": null,
    "hay_days": null,
+   "age_factors": [
+    0.3,
+    0.5,
+    0.85,
+    1.0
+   ],
+   "root_by_leaf_in": [
+    18.0,
+    36.0,
+    48.0
+   ],
    "codes": [
     {
      "code": "D5"
@@ -355,6 +475,7 @@
    "kc_ini": 0.07,
    "kc_mid": 1.19,
    "kc_end": 0.35,
+   "kc_dormant": null,
    "root_max_in": 60.0,
    "root_ini_in": 60.0,
    "p": 0.4,
@@ -365,6 +486,22 @@
    "cut_fall_days": null,
    "cut_dry_days": null,
    "hay_days": null,
+   "age_factors": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.52,
+    0.65,
+    0.78,
+    0.9,
+    1.0
+   ],
+   "root_by_leaf_in": [
+    18.0,
+    36.0,
+    48.0
+   ],
    "codes": [
     {
      "code": "D14"
@@ -388,6 +525,7 @@
    "kc_ini": 0.5,
    "kc_mid": 1.0,
    "kc_end": 0.55,
+   "kc_dormant": null,
    "root_max_in": 48.0,
    "root_ini_in": 48.0,
    "p": 0.5,
@@ -398,6 +536,17 @@
    "cut_fall_days": null,
    "cut_dry_days": null,
    "hay_days": null,
+   "age_factors": [
+    0.3,
+    0.5,
+    0.85,
+    1.0
+   ],
+   "root_by_leaf_in": [
+    18.0,
+    36.0,
+    48.0
+   ],
    "codes": [
     {
      "code": "D7"
@@ -424,6 +573,7 @@
    "kc_ini": 0.45,
    "kc_mid": 1.0,
    "kc_end": 0.45,
+   "kc_dormant": null,
    "root_max_in": 48.0,
    "root_ini_in": 48.0,
    "p": 0.45,
@@ -434,6 +584,17 @@
    "cut_fall_days": null,
    "cut_dry_days": null,
    "hay_days": null,
+   "age_factors": [
+    0.3,
+    0.5,
+    0.85,
+    1.0
+   ],
+   "root_by_leaf_in": [
+    18.0,
+    36.0,
+    48.0
+   ],
    "codes": [
     {
      "code": "D15"
@@ -457,6 +618,7 @@
    "kc_ini": 0.5,
    "kc_mid": 1.0,
    "kc_end": 0.55,
+   "kc_dormant": null,
    "root_max_in": 48.0,
    "root_ini_in": 48.0,
    "p": 0.5,
@@ -467,6 +629,17 @@
    "cut_fall_days": null,
    "cut_dry_days": null,
    "hay_days": null,
+   "age_factors": [
+    0.3,
+    0.5,
+    0.85,
+    1.0
+   ],
+   "root_by_leaf_in": [
+    18.0,
+    36.0,
+    48.0
+   ],
    "codes": [
     {
      "code": "D8"
@@ -490,6 +663,7 @@
    "kc_ini": 0.12,
    "kc_mid": 1.14,
    "kc_end": 0.28,
+   "kc_dormant": null,
    "root_max_in": 72.0,
    "root_ini_in": 72.0,
    "p": 0.5,
@@ -500,6 +674,17 @@
    "cut_fall_days": null,
    "cut_dry_days": null,
    "hay_days": null,
+   "age_factors": [
+    0.3,
+    0.5,
+    0.85,
+    1.0
+   ],
+   "root_by_leaf_in": [
+    18.0,
+    36.0,
+    48.0
+   ],
    "codes": [
     {
      "code": "D13"
@@ -523,6 +708,7 @@
    "kc_ini": 0.4,
    "kc_mid": 1.05,
    "kc_end": 0.35,
+   "kc_dormant": null,
    "root_max_in": 36.0,
    "root_ini_in": 6.0,
    "p": 0.5,
@@ -533,6 +719,8 @@
    "cut_fall_days": null,
    "cut_dry_days": null,
    "hay_days": null,
+   "age_factors": null,
+   "root_by_leaf_in": null,
    "codes": [
     {
      "code": "F10"
@@ -556,6 +744,7 @@
    "kc_ini": 0.7,
    "kc_mid": 1.1,
    "kc_end": 1.1,
+   "kc_dormant": null,
    "root_max_in": 24.0,
    "root_ini_in": 6.0,
    "p": 0.4,
@@ -566,6 +755,8 @@
    "cut_fall_days": null,
    "cut_dry_days": null,
    "hay_days": null,
+   "age_factors": null,
+   "root_by_leaf_in": null,
    "codes": [
     {
      "code": "T22"
@@ -589,6 +780,7 @@
    "kc_ini": 0.5,
    "kc_mid": 1.0,
    "kc_end": 0.8,
+   "kc_dormant": null,
    "root_max_in": 36.0,
    "root_ini_in": 6.0,
    "p": 0.4,
@@ -599,6 +791,8 @@
    "cut_fall_days": null,
    "cut_dry_days": null,
    "hay_days": null,
+   "age_factors": null,
+   "root_by_leaf_in": null,
    "codes": [
     {
      "code": "T9"
@@ -622,6 +816,7 @@
    "kc_ini": 0.7,
    "kc_mid": 1.0,
    "kc_end": 0.85,
+   "kc_dormant": null,
    "root_max_in": 20.0,
    "root_ini_in": 6.0,
    "p": 0.3,
@@ -632,6 +827,8 @@
    "cut_fall_days": null,
    "cut_dry_days": null,
    "hay_days": null,
+   "age_factors": null,
+   "root_by_leaf_in": null,
    "codes": [
     {
      "code": "T6"
@@ -655,6 +852,7 @@
    "kc_ini": 0.3,
    "kc_mid": 1.2,
    "kc_end": 0.3,
+   "kc_dormant": null,
    "root_max_in": 48.0,
    "root_ini_in": 6.0,
    "p": 0.5,
@@ -665,6 +863,8 @@
    "cut_fall_days": null,
    "cut_dry_days": null,
    "hay_days": null,
+   "age_factors": null,
+   "root_by_leaf_in": null,
    "codes": [
     {
      "code": "F6"
@@ -688,6 +888,7 @@
    "kc_ini": 0.2,
    "kc_mid": 1.2,
    "kc_end": 1.02,
+   "kc_dormant": null,
    "root_max_in": 48.0,
    "root_ini_in": 6.0,
    "p": 0.5,
@@ -698,6 +899,8 @@
    "cut_fall_days": null,
    "cut_dry_days": null,
    "hay_days": null,
+   "age_factors": null,
+   "root_by_leaf_in": null,
    "codes": [
     {
      "code": "F16",
@@ -722,6 +925,7 @@
    "kc_ini": 0.16,
    "kc_mid": 1.18,
    "kc_end": 1.02,
+   "kc_dormant": null,
    "root_max_in": 48.0,
    "root_ini_in": 6.0,
    "p": 0.5,
@@ -732,6 +936,8 @@
    "cut_fall_days": null,
    "cut_dry_days": null,
    "hay_days": null,
+   "age_factors": null,
+   "root_by_leaf_in": null,
    "codes": [
     {
      "code": "F16"
@@ -755,6 +961,7 @@
    "kc_ini": 0.4,
    "kc_mid": 1.1,
    "kc_end": 0.5,
+   "kc_dormant": null,
    "root_max_in": 48.0,
    "root_ini_in": 6.0,
    "p": 0.6,
@@ -765,6 +972,8 @@
    "cut_fall_days": null,
    "cut_dry_days": null,
    "hay_days": null,
+   "age_factors": null,
+   "root_by_leaf_in": null,
    "codes": [
     {
      "code": "F1"
@@ -788,6 +997,7 @@
    "kc_ini": 0.7,
    "kc_mid": 1.05,
    "kc_end": 0.7,
+   "kc_dormant": null,
    "root_max_in": 18.0,
    "root_ini_in": 6.0,
    "p": 0.3,
@@ -798,6 +1008,8 @@
    "cut_fall_days": null,
    "cut_dry_days": null,
    "hay_days": null,
+   "age_factors": null,
+   "root_by_leaf_in": null,
    "codes": [],
    "fao_ref": "6.1-007",
    "map_note": null,
@@ -817,6 +1029,7 @@
    "kc_ini": 0.7,
    "kc_mid": 1.05,
    "kc_end": 1.05,
+   "kc_dormant": null,
    "root_max_in": 18.0,
    "root_ini_in": 6.0,
    "p": 0.3,
@@ -827,6 +1040,8 @@
    "cut_fall_days": null,
    "cut_dry_days": null,
    "hay_days": null,
+   "age_factors": null,
+   "root_by_leaf_in": null,
    "codes": [
     {
      "code": "T8"
@@ -853,6 +1068,7 @@
    "kc_ini": 0.7,
    "kc_mid": 1.05,
    "kc_end": 0.7,
+   "kc_dormant": null,
    "root_max_in": 12.0,
    "root_ini_in": 6.0,
    "p": 0.3,
@@ -863,6 +1079,8 @@
    "cut_fall_days": null,
    "cut_dry_days": null,
    "hay_days": null,
+   "age_factors": null,
+   "root_by_leaf_in": null,
    "codes": [
     {
      "code": "T10"
@@ -886,6 +1104,7 @@
    "kc_ini": 0.6,
    "kc_mid": 1.1,
    "kc_end": 1.0,
+   "kc_dormant": null,
    "root_max_in": 24.0,
    "root_ini_in": 6.0,
    "p": 0.4,
@@ -896,6 +1115,8 @@
    "cut_fall_days": null,
    "cut_dry_days": null,
    "hay_days": null,
+   "age_factors": null,
+   "root_by_leaf_in": null,
    "codes": [
     {
      "code": "T21"
@@ -919,6 +1140,7 @@
    "kc_ini": 0.6,
    "kc_mid": 1.1,
    "kc_end": 0.85,
+   "kc_dormant": null,
    "root_max_in": 36.0,
    "root_ini_in": 6.0,
    "p": 0.4,
@@ -929,6 +1151,8 @@
    "cut_fall_days": null,
    "cut_dry_days": null,
    "hay_days": null,
+   "age_factors": null,
+   "root_by_leaf_in": null,
    "codes": [
     {
      "code": "T15"
@@ -952,6 +1176,7 @@
    "kc_ini": 0.3,
    "kc_mid": 1.15,
    "kc_end": 1.05,
+   "kc_dormant": null,
    "root_max_in": 48.0,
    "root_ini_in": 6.0,
    "p": 0.55,
@@ -962,6 +1187,8 @@
    "cut_fall_days": null,
    "cut_dry_days": null,
    "hay_days": null,
+   "age_factors": null,
+   "root_by_leaf_in": null,
    "codes": [
     {
      "code": "F7"
@@ -985,6 +1212,7 @@
    "kc_ini": 0.7,
    "kc_mid": 1.15,
    "kc_end": 0.25,
+   "kc_dormant": null,
    "root_max_in": 48.0,
    "root_ini_in": 6.0,
    "p": 0.5,
@@ -995,6 +1223,8 @@
    "cut_fall_days": null,
    "cut_dry_days": null,
    "hay_days": null,
+   "age_factors": null,
+   "root_by_leaf_in": null,
    "codes": [
     {
      "code": "G2"
@@ -1018,6 +1248,7 @@
    "kc_ini": 0.3,
    "kc_mid": 1.2,
    "kc_end": 1.15,
+   "kc_dormant": null,
    "root_max_in": 48.0,
    "root_ini_in": 6.0,
    "p": 0.55,
@@ -1028,6 +1259,8 @@
    "cut_fall_days": null,
    "cut_dry_days": null,
    "hay_days": null,
+   "age_factors": null,
+   "root_by_leaf_in": null,
    "codes": [
     {
      "code": "G1"
@@ -1060,6 +1293,7 @@
    "kc_ini": 0.95,
    "kc_mid": 0.95,
    "kc_end": 0.95,
+   "kc_dormant": null,
    "root_max_in": 60.0,
    "root_ini_in": 60.0,
    "p": 0.55,
@@ -1070,6 +1304,8 @@
    "cut_fall_days": null,
    "cut_dry_days": null,
    "hay_days": null,
+   "age_factors": null,
+   "root_by_leaf_in": null,
    "codes": [
     {
      "code": "P1"
@@ -1093,6 +1329,7 @@
    "kc_ini": 0.5,
    "kc_mid": 1.2,
    "kc_end": 1.15,
+   "kc_dormant": null,
    "root_max_in": 60.0,
    "root_ini_in": 60.0,
    "p": 0.55,
@@ -1103,6 +1340,8 @@
    "cut_fall_days": 5,
    "cut_dry_days": 7,
    "hay_days": 6,
+   "age_factors": null,
+   "root_by_leaf_in": null,
    "codes": [],
    "fao_ref": "6.4-013",
    "map_note": null,
@@ -1122,6 +1361,7 @@
    "kc_ini": 0.5,
    "kc_mid": 1.2,
    "kc_end": 1.15,
+   "kc_dormant": null,
    "root_max_in": 60.0,
    "root_ini_in": 24.0,
    "p": 0.55,
@@ -1132,6 +1372,8 @@
    "cut_fall_days": 5,
    "cut_dry_days": 7,
    "hay_days": 6,
+   "age_factors": null,
+   "root_by_leaf_in": null,
    "codes": [],
    "fao_ref": "6.4-013",
    "map_note": null,
@@ -1151,6 +1393,7 @@
    "kc_ini": 0.5,
    "kc_mid": 1.2,
    "kc_end": 1.15,
+   "kc_dormant": null,
    "root_max_in": 36.0,
    "root_ini_in": 6.0,
    "p": 0.55,
@@ -1161,6 +1404,8 @@
    "cut_fall_days": 5,
    "cut_dry_days": 7,
    "hay_days": 6,
+   "age_factors": null,
+   "root_by_leaf_in": null,
    "codes": [],
    "fao_ref": "6.4-013",
    "map_note": null,
