@@ -191,8 +191,9 @@ def main():
         old_ids = {c["id"]: c["crop"] for c in old.get("crops", [])}
         gone = sorted(set(old_ids) - {c["id"] for c in crops})
         if gone: print("Note: Crop IDs removed since the last version:", ", ".join(gone), "(Checkbooks using them will no longer find them)")
+    lookups = build_lookups(errors)
     if errors:
-        print(f"{XLSX} was NOT published. Fix these and upload it again:")
+        print("Nothing was published. Fix these and upload the file again:")
         for e in errors: print("  -", e)
         sys.exit(1)
 
@@ -210,6 +211,87 @@ def main():
     write_comparison(crops, ref, ver)
     print(f"{XLSX} OK: version {ver['version']} ({ver['date']}), {len(crops)} crops "
           f"({sum(c['show'] for c in crops)} shown on the map), {len(seen)} DWR codes")
+    for lk in lookups:
+        json.dump(lk["doc"], open(os.path.join(OUT, lk["out"] + ".json"), "w"), indent=1, ensure_ascii=False)
+        with open(os.path.join(OUT, lk["out"] + ".csv"), "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f); keys = [k for k, *_ in lk["fields"]]; w.writerow(keys)
+            for r in lk["doc"][lk["list"]]: w.writerow(["" if r.get(k) is None else r[k] for k in keys])
+        print(f"{lk['file']} OK: version {lk['doc']['version']} ({lk['doc']['date']}), {len(lk['doc'][lk['list']])} rows")
+
+# ---------------- irrigation systems and soil textures ----------------
+# field, header start (lower case), kind, low, high, required
+LOOKUPS = [
+    {"file": "irrigation_systems.xlsx", "sheet": "Systems", "out": "irrigation_systems", "list": "systems", "name": "system",
+     "fields": [("id", "system id", "id", None, None, True), ("system", "irrigation system", "text", None, None, True),
+                ("eff", "application efficiency", "num", 0.3, 1.0, True), ("eff_low", "efficiency range, low", "num", 0.3, 1.0, False),
+                ("eff_high", "efficiency range, high", "num", 0.3, 1.0, False), ("wetted_pct", "typical wetted area", "num", 5, 100, True),
+                ("max_days", "max days between", "num", 1, 60, True), ("source", "source", "text", None, None, False),
+                ("notes", "notes", "text", None, None, False)]},
+    {"file": "soil_textures.xlsx", "sheet": "Textures", "out": "soil_textures", "list": "textures", "name": "texture",
+     "fields": [("id", "texture id", "id", None, None, True), ("texture", "soil texture", "text", None, None, True),
+                ("sat", "saturation", "num", 1, 70, False), ("fc", "field capacity", "num", 1, 70, True),
+                ("pwp", "permanent wilting point", "num", 0.5, 70, True), ("aw_in_ft", "available water", "calc", None, None, False),
+                ("source", "source", "text", None, None, False), ("notes", "notes", "text", None, None, False)]},
+]
+
+def build_lookups(errors):
+    out = []
+    for L in LOOKUPS:
+        if not os.path.exists(L["file"]): continue
+        wb = openpyxl.load_workbook(L["file"], data_only=True)
+        n0 = len(errors)
+        ver = read_version(wb, errors)
+        errors[n0:] = [f"{L['file']}: {e}" for e in errors[n0:]]
+        rows = list(wb[L["sheet"]].iter_rows(values_only=True))
+        hdr = [str(h or "").strip().lower() for h in rows[0]]
+        col = {}
+        for k, start, *_ in L["fields"]:
+            j = next((i for i, h in enumerate(hdr) if h.startswith(start)), None)
+            if j is None and k != "aw_in_ft": errors.append(f"{L['file']}: column '{start}…' is missing"); continue
+            col[k] = j
+        if any(e.startswith(L["file"]) and "missing" in e for e in errors): continue
+        items = []
+        for n, r in enumerate(rows[1:], 2):
+            if not any(x not in (None, "") for i, x in enumerate(r) if i != col.get("aw_in_ft")): continue
+            item, where = {}, f"{L['file']} row {n} ({r[col[L['name']]] or 'no name'})"
+            try:
+                for k, start, kind, lo, hi, req in L["fields"]:
+                    if kind == "calc": continue
+                    v = r[col[k]] if col.get(k) is not None else None
+                    if kind == "id":
+                        v = str(v or "").strip()
+                        if not re.fullmatch(r"[A-Z][A-Z0-9_]{1,23}", v): raise ValueError(f"ID '{v}' should be 2–24 capitals, digits or _")
+                    elif kind == "text":
+                        v = str(v).strip() if v not in (None, "") else None
+                        if req and not v: raise ValueError(f"{start} is missing")
+                    else:
+                        v = num(v, start.capitalize(), lo, hi, required=req)
+                        if v is not None and k in ("wetted_pct", "max_days") and v == int(v): v = int(v)
+                    item[k] = v
+                if L["out"] == "irrigation_systems":
+                    if item["eff_low"] is not None and item["eff_high"] is not None and item["eff_low"] > item["eff_high"]:
+                        raise ValueError("efficiency range low is above high")
+                else:
+                    if item["pwp"] >= item["fc"]: raise ValueError("wilting point must be below field capacity")
+                    if item["sat"] is not None and item["sat"] < item["fc"]: raise ValueError("saturation must be at least field capacity")
+                    item["aw_in_ft"] = round((item["fc"] - item["pwp"]) / 100 * 12, 3)
+                items.append(item)
+            except ValueError as e:
+                errors.append(f"{where}: {e}")
+        for key in ("id", L["name"]):
+            dup = [k for k, c in Counter(i.get(key) for i in items).items() if c > 1 and k]
+            if dup: errors.append(f"{L['file']}: used twice: " + ", ".join(map(str, dup)))
+        if not ver: continue
+        old_path = os.path.join(OUT, L["out"] + ".json")
+        if os.path.exists(old_path):
+            old = json.load(open(old_path))
+            same = len(old.get(L["list"], [])) == len(items) and all(all(a.get(k) == b.get(k) for k in a) for a, b in zip(old.get(L["list"], []), items))
+            if not same and old.get("version") == ver["version"]:
+                errors.append(f"{L['file']}: values changed but the version is still {ver['version']}: add a line to the Version sheet")
+        doc = {"version": ver["version"], "date": ver["date"], "change": ver["change"],
+               "source": "https://github.com/shawnCIT/crop-data", L["list"]: items}
+        out.append(dict(L, doc=doc))
+    return out
 
 def fnum(x):
     try: return float(str(x).replace(" ", ""))
