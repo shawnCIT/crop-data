@@ -1,7 +1,7 @@
 {
- "version": "1.1.0",
+ "version": "1.2.0",
  "date": "2026-12-12",
- "change": "Added the Checkbook columns: days with no irrigation before harvest (annuals) and the five alfalfa cutting-cycle columns.",
+ "change": "Added Kc dormant season (optional), age factors by leaf and root depth by leaf for trees and vines. Pistachio: UC young-pistachio factors to the 9th leaf; other trees and vines keep the UC 1st–3rd leaf factors (0.30 / 0.50 / 0.85).",
  "source": "https://github.com/shawnCIT/crop-data",
  "crops": [
   {
