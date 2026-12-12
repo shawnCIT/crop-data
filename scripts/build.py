@@ -15,9 +15,13 @@ HEAD = {"crop id": "id", "crop": "crop", "group": "group", "show on map": "show"
         "planting / leafout": "start", "end of initial stage": "end_ini", "start of mid-season": "mid",
         "start of late season": "late", "end of season": "end", "kc initial": "kc_ini", "kc mid": "kc_mid",
         "kc end": "kc_end", "initial root depth": "root_ini_in", "max root depth": "root_max_in",
-        "p (fao-56)": "p", "mad": "mad", "fao-56 ref": "fao_ref", "source": "source", "notes": "notes"}
+        "p (fao-56)": "p", "mad": "mad",
+        "days with no irrigation before harvest": "dry_days", "days at low kc after cutting": "cut_low_days",
+        "days from cutting to full cover": "cut_full_days", "days kc falls before cutting": "cut_fall_days",
+        "days to dry after irrigation": "cut_dry_days", "hay on field after cutting": "hay_days", "fao-56 ref": "fao_ref", "source": "source", "notes": "notes"}
 VALUE_KEYS = ["id", "crop", "group", "show", "codes", "map_note", "start", "end_ini", "mid", "late", "end", "kc_ini", "kc_mid",
-              "kc_end", "root_ini_in", "root_max_in", "p", "mad", "fao_ref", "source", "notes"]
+              "kc_end", "root_ini_in", "root_max_in", "p", "mad", "dry_days", "cut_low_days", "cut_full_days",
+              "cut_fall_days", "cut_dry_days", "hay_days", "fao_ref", "source", "notes"]
 
 def mmdd(v):
     if v in (None, ""): return None
@@ -120,6 +124,13 @@ def main():
             c["p"] = num(v.get("p"), "p", 0.05, 0.95, required=False)
             c["mad"] = num(v.get("mad"), "MAD", 0.05, 0.95, required=False)
             if c["p"] is None and c["mad"] is None: raise ValueError("give MAD (or p)")
+            for k, lab in (("dry_days", "Days with no irrigation before harvest"), ("cut_low_days", "Days at low Kc after cutting"),
+                           ("cut_full_days", "Days from cutting to full cover"), ("cut_fall_days", "Days Kc falls before cutting"),
+                           ("cut_dry_days", "Days to dry before cutting"), ("hay_days", "Hay on field after cutting")):
+                x = num(v.get(k), lab, 0, 120, required=False)
+                c[k] = int(x) if x is not None and x == int(x) else x
+            if g == "Multi-cut perennial" and None in (c["cut_low_days"], c["cut_full_days"], c["cut_fall_days"]):
+                raise ValueError("a multi-cut perennial needs days at low Kc, days to full cover and days Kc falls")
             codes = []
             for part in str(v.get("codes") or "").split(","):
                 part = part.strip().upper()
@@ -147,7 +158,12 @@ def main():
     old_path = os.path.join(OUT, "crops_california.json")
     if ver and os.path.exists(old_path):
         old = json.load(open(old_path))
-        if old.get("crops") != crops and old.get("version") == ver["version"]:
+        # compare only the fields the previous table already had: a new column (added together with this
+        # script) is not a change of crop values and needs no new version on its own
+        def same_values(a_list, b_list):
+            if len(a_list) != len(b_list): return False
+            return all(all(a.get(k) == b.get(k) for k in a) for a, b in zip(a_list, b_list))
+        if not same_values(old.get("crops", []), crops) and old.get("version") == ver["version"]:
             errors.append(f"crop values changed but the version is still {ver['version']}: add a line to the Version sheet")
         old_ids = {c["id"]: c["crop"] for c in old.get("crops", [])}
         gone = sorted(set(old_ids) - {c["id"] for c in crops})
