@@ -1,7 +1,7 @@
 {
- "version": "1.0.0",
+ "version": "1.1.0",
  "date": "2026-12-12",
- "change": "First version: crops and values from the Checkbook workbooks (as in MAGSA crops.xlsx), with Crop IDs and FAO-56 (2025) reference links.",
+ "change": "Added the Checkbook columns: days with no irrigation before harvest (annuals) and the five alfalfa cutting-cycle columns.",
  "source": "https://github.com/shawnCIT/crop-data",
  "crops": [
   {
