@@ -1,7 +1,7 @@
 {
- "version": "1.0.0",
- "date": "2026-12-12",
- "change": "First version: the twelve texture classes of the Checkbook Lookups tab (saturation, field capacity, permanent wilting point; available water calculated).",
+ "version": "1.0.1",
+ "date": "2026-12-13",
+ "change": "Added the Rules and assumptions sheet, incl. the map's SSURGO soil rules (no value changes).",
  "source": "https://github.com/shawnCIT/crop-data",
  "textures": [
   {

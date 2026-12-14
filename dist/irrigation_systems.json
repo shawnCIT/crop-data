@@ -1,7 +1,7 @@
 {
- "version": "1.0.0",
- "date": "2026-12-12",
- "change": "First version: the eight systems and efficiencies of the Checkbook Lookups tab (border / flood and furrow separate), with the map's wetted area and maximum interval.",
+ "version": "1.0.1",
+ "date": "2026-12-13",
+ "change": "Added the Rules and assumptions sheet (no value changes).",
  "source": "https://github.com/shawnCIT/crop-data",
  "systems": [
   {
