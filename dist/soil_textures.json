@@ -1,7 +1,7 @@
 {
- "version": "1.0.1",
+ "version": "1.0.2",
  "date": "2026-12-13",
- "change": "Added the Rules and assumptions sheet, incl. the map's SSURGO soil rules (no value changes).",
+ "change": "Rules: per-soil table, dominant soil, combining series, zone note (75 % TAW) and Ksat wording now in use; no value changes.",
  "source": "https://github.com/shawnCIT/crop-data",
  "textures": [
   {
